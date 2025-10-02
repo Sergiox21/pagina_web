@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA ESQUINA DEL SABOR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>La Esquina del Sabor</h1>
+    <p class="frase">Sabor que te hace volver</p>
+  </header>
+
+  <main>
+    <!-- Paso 1: Selección de menú -->
+    <section id="paso1" class="paso activo">
+      <h2>Selecciona tu menú</h2>
+      <div class="opciones">
+        <div class="card" onclick="seleccionarMenu('Caldo de Gallina')">
+          <img src="images/caldo.jpg" alt="Caldo de Gallina">
+          <p>Caldo de Gallina</p>
+        </div>
+        <div class="card" onclick="seleccionarMenu('Lomo Saltado')">
+          <img src="images/lomo.jpg" alt="Lomo Saltado">
+          <p>Lomo Saltado</p>
+        </div>
+        <div class="card" onclick="seleccionarMenu('Pollo a la Brasa')">
+          <img src="images/pollo.jpg" alt="Pollo a la Brasa">
+          <p>Pollo a la Brasa</p>
+        </div>
+      </div>
+      <button onclick="siguientePaso(2)">Siguiente</button>
+    </section>
+
+    <!-- Paso 2: Selección de acompañamientos -->
+    <section id="paso2" class="paso">
+      <h2>Selecciona acompañamientos</h2>
+      <div id="acompanamientos"></div>
+      <button onclick="anteriorPaso(1)">Atrás</button>
+      <button onclick="siguientePaso(3)">Siguiente</button>
+    </section>
+
+    <!-- Paso 3: Pago -->
+    <section id="paso3" class="paso">
+      <h2>Selecciona método de pago</h2>
+      <div class="pago">
+        <label>
+          <input type="radio" name="pago" value="Tarjeta" disabled>
+          Tarjeta Crédito/Débito (No disponible por el momento)
+        </label>
+        <label>
+          <input type="radio" name="pago" value="Yape">
+          Yape <br>
+          <img src="images/yape.png" alt="QR de Yape" class="qr">
+        </label>
+      </div>
+      <div class="comprobante">
+        <label for="captura">Adjuntar captura del pago:</label>
+        <input type="file" id="captura" accept="image/*">
+      </div>
+      <button onclick="anteriorPaso(2)">Atrás</button>
+      <button onclick="enviarPedido()">Enviar pedido por WhatsApp</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 La Esquina del Sabor - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
